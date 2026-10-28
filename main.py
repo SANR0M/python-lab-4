@@ -1,9 +1,11 @@
 import random
 
+
 def inputs_size():
     rows = int(input("Количество строк: "))
     cols = int(input("Количество столбцов: "))
     return rows, cols
+
 
 def create_manual(rows, cols):
     matrix = []
@@ -15,6 +17,7 @@ def create_manual(rows, cols):
         matrix.append(row)
     return matrix
 
+
 def create_auto(rows, cols):
     matrix = []
     for _ in range(rows):
@@ -24,14 +27,31 @@ def create_auto(rows, cols):
         matrix.append(row)
     return matrix
 
+
 def view_matrix(matrix):
     for row in matrix:
         print(row)
 
+
 def func2(matrix):
     print("Функция 2: Элементы заменены их квадратами")
-    new_matrix = [[element ** 2 for element in row] for row in matrix]
+    new_matrix = [[element**2 for element in row] for row in matrix]
     view_matrix(new_matrix)
+
+
+def func6(matrix):
+    print("Функция 6: Суммы строк и столбцов")
+
+    print("Суммы строк:")
+    for i in range(len(matrix)):
+        row = matrix[i]
+        print(f"Строка {i}: {sum(row)}")
+
+        print("Суммы столбцов:")
+    cols_count = len(matrix[0])
+    for j in range(cols_count):
+        col_sum = sum(matrix[i][j] for i in range(len(matrix)))
+        print(f"Столбец {j}: {col_sum}")
 
 
 def main():
@@ -76,18 +96,21 @@ def main():
             while True:
                 print("\n--- Меню функций ---")
                 print("1. Функция 2: Возвести элементы в квадрат")
+                print("2. Функция 6: Суммы строк и столбцов")
                 print("0. Назад")
                 f = input("Выберите функцию: ")
 
                 if f == "1":
                     func2(matrix)
+                elif f == "2":
+                    func6(matrix)
                 elif f == "0":
-                    break 
+                    break
                 else:
                     print("Неверный выбор.")
-
         elif choice == "5":
             break
+
 
 if __name__ == "__main__":
     main()
