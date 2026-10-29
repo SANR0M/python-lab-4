@@ -47,11 +47,21 @@ def func6(matrix):
         row = matrix[i]
         print(f"Строка {i}: {sum(row)}")
 
-        print("Суммы столбцов:")
+    print("Суммы столбцов:")
     cols_count = len(matrix[0])
     for j in range(cols_count):
         col_sum = sum(matrix[i][j] for i in range(len(matrix)))
         print(f"Столбец {j}: {col_sum}")
+
+
+def func11(matrix):
+    print("Функция 11: Отрицательные элементы ниже главной диагонали")
+    count = 0
+    for i in range(1, len(matrix)):
+        for j in range(i):
+            if matrix[i][j] < 0:
+                count += 1
+    print(f"Количество отрицательных элементов: {count}")
 
 
 def main():
@@ -97,6 +107,7 @@ def main():
                 print("\n--- Меню функций ---")
                 print("1. Функция 2: Возвести элементы в квадрат")
                 print("2. Функция 6: Суммы строк и столбцов")
+                print("3. Функция 11: Отрицательные ниже главной диагонали")
                 print("0. Назад")
                 f = input("Выберите функцию: ")
 
@@ -104,6 +115,8 @@ def main():
                     func2(matrix)
                 elif f == "2":
                     func6(matrix)
+                elif f == "3":
+                    func11(matrix)
                 elif f == "0":
                     break
                 else:
