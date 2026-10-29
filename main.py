@@ -77,7 +77,6 @@ def func21(matrix):
 
 def func27(matrix):
     print("Функция 27: Удаление столбца с максимальным элементом")
-
     max_val = matrix[0][0]
     max_col = 0
     for i in range(len(matrix)):
@@ -85,6 +84,7 @@ def func27(matrix):
             if matrix[i][j] > max_val:
                 max_val = matrix[i][j]
                 max_col = j
+
     print(f"Максимальный элемент: {max_val}, находится в столбце {max_col}")
 
     new_matrix = []
@@ -93,6 +93,7 @@ def func27(matrix):
         new_matrix.append(new_row)
 
     print("Массив после удаления столбца:")
+    view_matrix(new_matrix)
 
 
 def main():
