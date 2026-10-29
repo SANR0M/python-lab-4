@@ -41,10 +41,8 @@ def func2(matrix):
 
 def func6(matrix):
     print("Функция 6: Суммы строк и столбцов")
-
     print("Суммы строк:")
-    for i in range(len(matrix)):
-        row = matrix[i]
+    for i, row in enumerate(matrix):
         print(f"Строка {i}: {sum(row)}")
 
     print("Суммы столбцов:")
@@ -62,6 +60,19 @@ def func11(matrix):
             if matrix[i][j] < 0:
                 count += 1
     print(f"Количество отрицательных элементов: {count}")
+
+
+def func21(matrix):
+    print("Функция 21: Столбец с наибольшей суммой элементов")
+    cols_count = len(matrix[0])
+    col_sums = []
+    for j in range(cols_count):
+        col_sum = sum(matrix[i][j] for i in range(len(matrix)))
+        col_sums.append(col_sum)
+    max_sum = max(col_sums)
+    max_col_index = col_sums.index(max_sum)
+    print(f"Суммы столбцов: {col_sums}")
+    print(f"Столбец с наибольшей суммой: {max_col_index} (Сумма = {max_sum})")
 
 
 def main():
@@ -93,30 +104,29 @@ def main():
                 print("Массив создан.")
             elif sub == "3":
                 continue
-
         elif choice == "3":
             print("\nВаш массив:")
             view_matrix(matrix)
-
         elif choice == "4":
             if not matrix:
                 print("Сначала создайте массив (пункт 2)!")
                 continue
-
             while True:
                 print("\n--- Меню функций ---")
                 print("1. Функция 2: Возвести элементы в квадрат")
                 print("2. Функция 6: Суммы строк и столбцов")
                 print("3. Функция 11: Отрицательные ниже главной диагонали")
+                print("4. Функция 21: Столбец с наибольшей суммой")
                 print("0. Назад")
                 f = input("Выберите функцию: ")
-
                 if f == "1":
                     func2(matrix)
                 elif f == "2":
                     func6(matrix)
                 elif f == "3":
                     func11(matrix)
+                elif f == "4":
+                    func21(matrix)
                 elif f == "0":
                     break
                 else:
