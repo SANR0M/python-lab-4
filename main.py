@@ -75,6 +75,26 @@ def func21(matrix):
     print(f"Столбец с наибольшей суммой: {max_col_index} (Сумма = {max_sum})")
 
 
+def func27(matrix):
+    print("Функция 27: Удаление столбца с максимальным элементом")
+
+    max_val = matrix[0][0]
+    max_col = 0
+    for i in range(len(matrix)):
+        for j in range(len(matrix[0])):
+            if matrix[i][j] > max_val:
+                max_val = matrix[i][j]
+                max_col = j
+    print(f"Максимальный элемент: {max_val}, находится в столбце {max_col}")
+
+    new_matrix = []
+    for row in matrix:
+        new_row = row[:max_col] + row[max_col + 1 :]
+        new_matrix.append(new_row)
+
+    print("Массив после удаления столбца:")
+
+
 def main():
     matrix = []
     rows = cols = 0
@@ -117,6 +137,7 @@ def main():
                 print("2. Функция 6: Суммы строк и столбцов")
                 print("3. Функция 11: Отрицательные ниже главной диагонали")
                 print("4. Функция 21: Столбец с наибольшей суммой")
+                print("5. Функция 27: Удалить столбец с макс. элементом")
                 print("0. Назад")
                 f = input("Выберите функцию: ")
                 if f == "1":
@@ -127,6 +148,8 @@ def main():
                     func11(matrix)
                 elif f == "4":
                     func21(matrix)
+                elif f == "5":
+                    func27(matrix)
                 elif f == "0":
                     break
                 else:
