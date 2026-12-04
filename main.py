@@ -38,6 +38,8 @@ def func2(matrix):
     new_matrix = [[element**2 for element in row] for row in matrix]
     view_matrix(new_matrix)
 
+def column_sums(matrix):
+    return [sum(column) for column in zip(*matrix)]
 
 def func6(matrix):
     print("Функция 6: Суммы строк и столбцов")
@@ -46,9 +48,7 @@ def func6(matrix):
         print(f"Строка {i}: {sum(row)}")
 
     print("Суммы столбцов:")
-    cols_count = len(matrix[0])
-    for j in range(cols_count):
-        col_sum = sum(matrix[i][j] for i in range(len(matrix)))
+    for j, col_sum in enumerate(column_sums(matrix)):
         print(f"Столбец {j}: {col_sum}")
 
 
@@ -64,11 +64,7 @@ def func11(matrix):
 
 def func21(matrix):
     print("Функция 21: Столбец с наибольшей суммой элементов")
-    cols_count = len(matrix[0])
-    col_sums = []
-    for j in range(cols_count):
-        col_sum = sum(matrix[i][j] for i in range(len(matrix)))
-        col_sums.append(col_sum)
+    col_sums = column_sums(matrix)
     max_sum = max(col_sums)
     max_col_index = col_sums.index(max_sum)
     print(f"Суммы столбцов: {col_sums}")
