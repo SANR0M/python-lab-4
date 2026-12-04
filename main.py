@@ -56,7 +56,7 @@ def func11(matrix):
     print("Функция 11: Отрицательные элементы ниже главной диагонали")
     count = 0
     for i in range(1, len(matrix)):
-        for j in range(i):
+        for j in range(min(i, len(matrix[i]))):
             if matrix[i][j] < 0:
                 count += 1
     print(f"Количество отрицательных элементов: {count}")
