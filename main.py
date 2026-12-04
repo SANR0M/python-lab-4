@@ -2,9 +2,19 @@ import random
 
 
 def inputs_size():
-    rows = int(input("Количество строк: "))
-    cols = int(input("Количество столбцов: "))
-    return rows, cols
+    while True:
+        try:
+            rows = int(input("Количество строк: "))
+            cols = int(input("Количество столбцов: "))
+        except ValueError:
+            print("Введите целые числа.")
+            continue
+
+        if rows <= 0 or cols <= 0:
+            print("Количество строк и столбцов должно быть больше нуля.")
+            continue
+
+        return rows, cols
 
 
 def create_manual(rows, cols):
